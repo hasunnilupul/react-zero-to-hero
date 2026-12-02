@@ -1,0 +1,46 @@
+:root { font-family: system-ui, sans-serif; }
+body { margin: 0; }
+
+/* Theme colors live in CSS variables. The provider sets data-theme on one wrapper. */
+.theme-root {
+  --bg: #f4f6fb; --fg: #1a1f33; --muted: #7b839e; --line: #d9deec;
+  --field: #ffffff; --accent: #1a1f33; --on-accent: #ffffff;
+  min-height: 100vh; background: var(--bg); color: var(--fg);
+}
+.theme-root[data-theme='dark'] {
+  --bg: #0f1424; --fg: #e8ebf5; --muted: #8e97b5; --line: #2a3250;
+  --field: #1a2138; --accent: #60a5fa; --on-accent: #0f1424;
+}
+
+.app { max-width: 560px; margin: 0 auto; padding: 2rem 1rem; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+h1, h2 { margin: 0; }
+.header-actions, .user-menu { display: flex; gap: 0.5rem; align-items: center; }
+.row, .edit-form, .footer, .task, .actions { display: flex; gap: 0.5rem; align-items: center; }
+.task, .footer { justify-content: space-between; }
+.task-form, .search, .filters { margin-bottom: 0.75rem; }
+.filters { display: flex; gap: 0.5rem; }
+input { color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+input[type='text'], input:not([type]), input[type='search'] { flex: 1; width: 100%; padding: 0.5rem; box-sizing: border-box; }
+button { padding: 0.4rem 0.75rem; cursor: pointer; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.login { display: grid; gap: 0.5rem; padding: 1rem 0; }
+.task-list { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.task { padding: 0.5rem 0; border-bottom: 1px solid var(--line); position: relative; }
+.task label { display: flex; gap: 0.5rem; align-items: center; flex: 1; }
+.task.done span { text-decoration: line-through; color: var(--muted); }
+.edit-form { width: 100%; }
+.error { color: #f04438; margin: 0.25rem 0 0; }
+.empty { color: var(--muted); text-align: center; padding: 1rem 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Dev badges written by useRenderBadge: how many times each element has rendered. */
+.task[data-renders]::after {
+  content: 'renders: ' attr(data-renders);
+  position: absolute; right: 0; top: -0.1rem;
+  font: 0.65rem ui-monospace, monospace; color: var(--muted);
+}
+.theme-toggle[data-renders]::after {
+  content: ' (renders: ' attr(data-renders) ')';
+  font: 0.65rem ui-monospace, monospace; color: var(--muted);
+}
