@@ -1,0 +1,8 @@
+:root { font-family: system-ui, sans-serif; color: #1a1f33; background: #f4f6fb; }
+main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem; }
+section { background: #fff; border: 1px solid #d9deec; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+h2 { margin-top: 0; font-size: 1.1rem; }
+button, input { font: inherit; padding: 0.35rem 0.75rem; margin-right: 0.25rem; }
+button[aria-pressed='true'] { background: #6d4fd8; color: #fff; }
+.results { height: 160px; overflow: auto; border: 1px solid #d9deec; }
+[role='alert'] { color: #c02d22; }
