@@ -1,0 +1,7 @@
+:root { font-family: system-ui, sans-serif; color: #1a1f33; background: #f4f6fb; }
+main { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem; }
+section { background: #fff; border: 1px solid #d9deec; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+h2 { margin-top: 0; }
+section > button { margin: 0.5rem 0.5rem 0 0; }
+button { font: inherit; padding: 0.4rem 0.75rem; cursor: pointer; }
+[role='alert'] { color: #c02d22; }
