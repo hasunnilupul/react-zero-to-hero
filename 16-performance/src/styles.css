@@ -1,0 +1,7 @@
+:root { font-family: system-ui, sans-serif; color: #1a1f33; background: #f4f6fb; }
+main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button, input { font: inherit; padding: 0.35rem 0.75rem; }
+button[aria-pressed='true'] { background: #6d4fd8; color: #fff; }
+.list { height: 320px; overflow: auto; background: #fff; border: 1px solid #d9deec; margin-top: 0.75rem; }
+.virtual-row { position: absolute; top: 0; left: 0; width: 100%; padding: 0.35rem 1rem; box-sizing: border-box; }
