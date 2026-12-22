@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One place for shared versions. Packages ask for them with "catalog:".
+catalog:
+  '@types/react': 19.3.4
+  '@types/react-dom': 19.3.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  typescript: 7.1.2
