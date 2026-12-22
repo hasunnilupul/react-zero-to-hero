@@ -1,0 +1,4 @@
+:root { font-family: system-ui, sans-serif; color: #1a1f33; background: #f4f6fb; }
+main { max-width: 480px; margin: 0 auto; padding: 1.5rem 1rem; }
+button, input { font: inherit; padding: 0.35rem 0.75rem; }
+[role='alert'] { color: #c02d22; }
