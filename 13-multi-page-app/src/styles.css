@@ -1,0 +1,26 @@
+:root { font-family: system-ui, sans-serif; --bg: #f4f6fb; --fg: #1a1f33; --muted: #5d6580; --line: #d9deec; --field: #fff; color-scheme: light; }
+:root[data-theme='dark'] { --bg: #0f1424; --fg: #e8ebf5; --muted: #9aa3c0; --line: #2a3250; --field: #1a2138; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+a { color: inherit; }
+.app { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem; }
+.header { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; }
+.header nav { display: flex; gap: 1rem; }
+.header nav a[aria-current='page'] { font-weight: 700; }
+.brand { font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+button { padding: 0.4rem 0.75rem; cursor: pointer; color: inherit; background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+button[aria-pressed='true'] { border-color: currentColor; }
+label { display: block; margin-bottom: 0.25rem; }
+input { width: 100%; box-sizing: border-box; padding: 0.5rem; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+.grid { list-style: none; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.card a { text-decoration: none; }
+.card img, .no-image { width: 100%; height: auto; aspect-ratio: 210 / 295; object-fit: cover; border-radius: 6px; background: var(--line); }
+.no-image { display: grid; place-items: center; }
+.card h3 { margin: 0.5rem 0 0; font-size: 1rem; }
+.card p { margin: 0.25rem 0 0.5rem; font-size: 0.85rem; }
+.show { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+.show > div { flex: 1 1 320px; }
+.show > img { border-radius: 6px; align-self: flex-start; }
+.show h1 { margin-top: 0; }
+.muted, footer { color: var(--muted); }
+.load-error { display: flex; gap: 1rem; align-items: center; justify-content: space-between; border: 1px solid #f04438; border-radius: 4px; padding: 0.5rem 0.75rem; margin: 1rem 0; }
+footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.85rem; }
