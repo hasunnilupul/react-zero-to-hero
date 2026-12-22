@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ConfirmDialog from './ConfirmDialog.tsx';
 
 const START = ['Buy milk', 'Call Asha', 'Book flights'];
@@ -14,12 +14,11 @@ export default function Notes() {
     setMessage(`Deleted ${toDelete}`);
   }
 
-  function handleClose() {
-    setToDelete(null);
-    // The dialog gives focus back to the button that opened it. After a delete
-    // that button is gone and focus is lost, so we give it a new home.
-    if (document.activeElement === document.body) headingRef.current?.focus();
-  }
+  // The dialog gives focus back to the button that opened it. After a delete that
+  // button is gone, so we give focus a new home. `message` changes on every delete.
+  useEffect(() => {
+    if (message !== '') headingRef.current?.focus();
+  }, [message]);
 
   return (
     <section aria-labelledby="notes-heading">
@@ -40,7 +39,7 @@ export default function Notes() {
         title={`Delete ${toDelete ?? 'note'}?`}
         isOpen={toDelete !== null}
         onConfirm={handleConfirm}
-        onClose={handleClose}
+        onClose={() => setToDelete(null)}
       />
     </section>
   );

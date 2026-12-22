@@ -17,7 +17,7 @@ Press Tab from the top of the page: a "Skip to content" link appears. Delete a n
 1. Remove the `ErrorBoundary` in `Weather.tsx` and press "Break the forecast". The whole page disappears.
 2. Remove `aria-label` from the delete buttons and run the tests. Then listen to the list with a screen reader.
 3. Render the `role="status"` paragraph only when there is a message. Many screen readers stay silent.
-4. Remove the line that focuses the heading in `Notes.tsx`, delete a note, and press Tab.
+4. Remove the effect that focuses the heading in `Notes.tsx`, delete a note, and press Tab.
 
 ## Stretch goals
 
