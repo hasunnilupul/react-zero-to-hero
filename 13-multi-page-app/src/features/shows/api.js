@@ -1,12 +1,13 @@
 import { getJson, HttpError } from '../../shared/http.js';
 
 // The show index answers 404 once you go past the last page. That is the
-// normal end of the list, so we turn it into an empty page.
+// normal end of the list, so we turn it into an empty page. Page 0 always
+// exists: a 404 there means the path is wrong, and that must stay an error.
 export async function fetchShowPage(page, signal) {
   try {
     return await getJson(`/shows?page=${page}`, signal);
   } catch (error) {
-    if (error instanceof HttpError && error.status === 404) return [];
+    if (error instanceof HttpError && error.status === 404 && page > 0) return [];
     throw error;
   }
 }
